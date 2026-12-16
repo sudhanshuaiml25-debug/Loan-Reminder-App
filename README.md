@@ -293,3 +293,11 @@ API_BASE_URL=http://localhost:8001 pytest   # or test a real running server
 - [ ] Multi-language UI (Hindi, Kannada)
 - [ ] Export report as PDF / share on WhatsApp
 
+
+## ?? UI Design Preview (Google Stitch)
+
+### Mobile App Screens
+![Loan Reminder Mobile UI](docs/stitch-mobile-ui.png)
+
+### Desktop Web Screens
+![Loan Reminder Desktop UI](docs/stitch-desktop-ui.png)
