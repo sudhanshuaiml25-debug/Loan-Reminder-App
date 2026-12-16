@@ -293,11 +293,3 @@ API_BASE_URL=http://localhost:8001 pytest   # or test a real running server
 - [ ] Multi-language UI (Hindi, Kannada)
 - [ ] Export report as PDF / share on WhatsApp
 
-## 👥 Contributors
-
-| Contributor | Role |
-|---|---|
-| **sudhanshuaiml25-debug** | Creator, app and original API |
-| **Pradhyot** | Backend restructure, monthly reports API, dashboard insights, test suite and documentation |
-
-Contributions are welcome. Fork the repo, create a branch, run `pytest`, and open a pull request.
