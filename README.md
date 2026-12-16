@@ -42,7 +42,6 @@ cp .env.example .env
 # then fill in your own values
 
 # 4. Run the app
-<add start command>
 ```
 
 ## Data model
