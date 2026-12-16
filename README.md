@@ -301,3 +301,7 @@ API_BASE_URL=http://localhost:8001 pytest   # or test a real running server
 
 ### Desktop Web Screens
 ![Loan Reminder Desktop UI](docs/stitch-desktop-ui.png)
+
+## ?? UI Preview
+
+![Loan Reminder UI Preview](docs/ui-preview.png)
