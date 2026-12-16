@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Dashboard — Loan Reminder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface-canvas': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#05297A',
+        'emerald': '#16A34A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003914',
+        'amber': '#D97706',
+        'amber-container': '#FFEDE3',
+        'on-amber-container': '#4D2600',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#690005',
+        'repayment-blue': '#2563EB',
+        'on-repayment-blue': '#FFFFFF',
+        'repayment-container': '#EEF0FF',
+        'on-repayment-container': '#002A78',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface-canvas flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-sm flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <div class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+        </div>
+        <div class="min-w-0">
+          <p class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Namaste,</p>
+          <h1 class="font-headline text-title-md text-on-surface leading-tight" data-design-text-token="title-md">Ramesh Kirana Store</h1>
+        </div>
+      </div>
+
+      <button type="button" aria-label="2 Due notifications" class="min-h-[48px] px-3 py-2 rounded-full bg-surface border border-outline-variant inline-flex items-center gap-1.5 shadow-sm shrink-0 hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-danger text-[20px]" aria-hidden="true">notifications_active</span>
+        <!-- COMPONENT: badge-numeric -->
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-2 py-0.5 rounded-full bg-danger-container text-on-danger-container font-body text-label-sm tabular-nums">
+          <span data-design-text-token="label-sm">2 Due</span>
+        </span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-md flex flex-col gap-gutter-lg">
+
+      <!-- Hero Summary Card -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-2">
+          <h2 class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Total Remaining Debt</h2>
+          <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-body text-label-sm tabular-nums" data-design-text-token="label-sm">62% Repaid</span>
+        </header>
+
+        <div class="flex flex-col gap-gutter-md">
+          <p class="font-headline text-display-lg-mobile text-on-surface tabular-nums" data-design-text-token="display-lg-mobile">₹42,500</p>
+
+          <!-- Repayment Progress Bar -->
+          <div class="w-full h-3 rounded-full bg-surface-subtle overflow-hidden" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="62% Repaid">
+            <div class="h-full w-[62%] rounded-full bg-emerald"></div>
+          </div>
+
+          <!-- Side-by-side Stat Pills -->
+          <div class="grid grid-cols-2 gap-gutter-sm pt-1">
+            <div class="rounded-md bg-success-container px-3 py-2.5 flex flex-col gap-0.5">
+              <span class="font-body text-label-md text-on-success-container" data-design-text-token="label-md">Today&#39;s Sales</span>
+              <span class="font-headline text-title-md text-on-success-container tabular-nums" data-design-text-token="title-md">₹4,850</span>
+            </div>
+            <div class="rounded-md bg-danger-container px-3 py-2.5 flex flex-col gap-0.5">
+              <span class="font-body text-label-md text-on-danger-container" data-design-text-token="label-md">Overdue Amount</span>
+              <span class="font-headline text-title-md text-on-danger-container tabular-nums" data-design-text-token="title-md">₹5,000</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Urgent Deadline Reminders Section -->
+      <section class="flex flex-col gap-gutter-md" aria-labelledby="reminders-heading">
+        <div class="flex items-center justify-between">
+          <h2 id="reminders-heading" class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Urgent Deadline Reminders</h2>
+          <span class="font-body text-label-md text-primary" data-design-text-token="label-md">2 Alerts</span>
+        </div>
+
+        <!-- Reminder Card 1: Overdue -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant border-l-4 border-l-danger rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-2">
+            <!-- COMPONENT: badge-error -->
+            <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-danger-container text-on-danger-container font-body text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>
+              <span data-design-text-token="label-sm">OVERDUE BY 2 DAYS</span>
+            </span>
+            <span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">14 Dec 2026</span>
+          </header>
+
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div>
+              <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Suresh Traders</h3>
+              <p class="font-headline text-headline-md text-danger tabular-nums" data-design-text-token="headline-md">₹5,000 <span class="font-body text-body-sm text-on-surface-variant font-normal">due</span></p>
+            </div>
+            <!-- COMPONENT: button-danger -->
+            <button data-component-id="button-danger" data-component-type="button" data-component-variant="destructive" type="button" class="min-h-[48px] px-5 py-2.5 rounded-full bg-danger text-on-danger font-headline text-label-lg inline-flex items-center justify-center shrink-0 shadow-sm hover:opacity-95 active:scale-[0.99] transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Pay Now</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Reminder Card 2: Due Soon -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant border-l-4 border-l-amber rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-2">
+            <!-- COMPONENT: badge-warning -->
+            <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-container text-on-amber-container font-body text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+              <span data-design-text-token="label-sm">DUE IN 3 DAYS</span>
+            </span>
+            <span class="font-body text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">19 Dec 2026</span>
+          </header>
+
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div>
+              <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Mahalaxmi Finance</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Due date: 19 Dec 2026</p>
+            </div>
+            <p class="font-headline text-headline-md text-on-surface tabular-nums shrink-0" data-design-text-token="headline-md">₹8,200</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Quick Action Bar -->
+      <section class="grid grid-cols-2 gap-gutter-md pt-1" aria-label="Quick Actions">
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="min-h-[52px] px-4 py-3 rounded-full bg-success text-on-success font-headline text-label-lg inline-flex items-center justify-center gap-1.5 shadow-sm hover:opacity-95 active:scale-[0.99] transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Add Sale</span>
+        </button>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="min-h-[52px] px-4 py-3 rounded-full bg-primary text-on-primary font-headline text-label-lg inline-flex items-center justify-center gap-1.5 shadow-sm hover:opacity-95 active:scale-[0.99] transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Add Loan</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Primary Navigation" class="sticky bottom-0 z-30 bg-surface border-t border-outline-variant px-2 py-1.5 grid grid-cols-4 gap-1">
+      <a href="#home" aria-current="page" class="min-h-[52px] flex flex-col items-center justify-center gap-0.5 rounded-md text-primary">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span class="font-headline text-label-md" data-design-text-token="label-md">Home</span>
+      </a>
+      <a href="#loans" class="min-h-[52px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">account_balance_wallet</span>
+        <span class="font-body text-label-md" data-design-text-token="label-md">Loans</span>
+      </a>
+      <a href="#sales" class="min-h-[52px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">storefront</span>
+        <span class="font-body text-label-md" data-design-text-token="label-md">Sales</span>
+      </a>
+      <a href="#profile" class="min-h-[52px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">person</span>
+        <span class="font-body text-label-md" data-design-text-token="label-md">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

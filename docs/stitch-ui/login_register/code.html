@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Register — Loan Reminder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface-canvas': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#05297A',
+        'emerald': '#16A34A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003914',
+        'amber': '#D97706',
+        'amber-container': '#FFEDE3',
+        'on-amber-container': '#4D2600',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#690005',
+        'repayment-blue': '#2563EB',
+        'on-repayment-blue': '#FFFFFF',
+        'repayment-container': '#EEF0FF',
+        'on-repayment-container': '#002A78',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface-canvas px-page-margin py-section flex flex-col justify-center gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- App Logo & Title -->
+    <header class="flex flex-col items-center text-center gap-gutter-md">
+      <div class="w-16 h-16 rounded-xl bg-primary text-on-primary shadow-sm flex items-center justify-center relative" aria-hidden="true">
+        <span class="material-symbols-outlined text-[32px]">event_available</span>
+        <span class="w-7 h-7 rounded-full bg-success text-on-success border-2 border-surface-canvas flex items-center justify-center absolute -right-1.5 -bottom-1.5">
+          <span class="material-symbols-outlined text-[16px]">currency_rupee</span>
+        </span>
+      </div>
+      <div class="flex flex-col gap-1">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Loan Reminder</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Track vendor loans &amp; daily sales easily</p>
+      </div>
+    </header>
+
+    <!-- Auth Card -->
+    <main class="bg-surface border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+
+      <!-- Tabbed Switch: Login vs Create Shop Account -->
+      <!-- COMPONENT: tabs-horizontal -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+        <div role="tablist" aria-label="Account mode" class="grid grid-cols-2 gap-1 p-1 rounded-md bg-surface-subtle border border-outline-variant">
+          <button role="tab" id="tab-login" aria-selected="false" aria-controls="panel-auth" tabindex="-1" data-mode="login" class="auth-tab min-h-[44px] px-3 py-2 rounded-sm font-headline text-label-md text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface">
+            <span data-design-text-token="label-md">Login</span>
+          </button>
+          <button role="tab" id="tab-register" aria-selected="true" aria-controls="panel-auth" tabindex="0" data-mode="register" class="auth-tab min-h-[44px] px-3 py-2 rounded-sm bg-surface text-primary shadow-sm font-headline text-label-md transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Create Shop Account</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form id="panel-auth" class="flex flex-col gap-gutter-md" onsubmit="return false;">
+        <!-- Shop Name -->
+        <!-- COMPONENT: input-field-text -->
+        <label id="shop-name-field" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+          <span class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Shop Name</span>
+          <input type="text" placeholder="e.g., Ramesh Kirana Store" class="w-full min-h-[48px] px-4 py-3 rounded-md bg-surface border border-outline-variant font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <!-- Email -->
+        <!-- COMPONENT: input-field-icon -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+          <span class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Email</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-outline text-[20px] absolute left-3.5 pointer-events-none">mail</span>
+            <input type="email" inputmode="email" placeholder="ramesh.kirana@example.com" class="w-full min-h-[48px] pl-11 pr-4 py-3 rounded-md bg-surface border border-outline-variant font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </label>
+
+        <!-- Password -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1.5">
+          <span class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Password</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-outline text-[20px] absolute left-3.5 pointer-events-none">lock</span>
+            <input type="password" autocomplete="current-password" placeholder="Enter 6+ character password" class="w-full min-h-[48px] pl-11 pr-4 py-3 rounded-md bg-surface border border-outline-variant font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </label>
+
+        <!-- High-Contrast Primary Submit Button -->
+        <!-- COMPONENT: button-primary -->
+        <button id="auth-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full min-h-[52px] mt-1 px-5 py-3 rounded-full bg-primary text-on-primary font-headline text-label-lg inline-flex items-center justify-center gap-2 shadow-sm hover:opacity-95 active:scale-[0.99] transition-colors duration-state-change ease-state-change">
+          <span id="auth-submit-label" data-design-text-token="label-lg">Create Shop Account</span>
+        </button>
+      </form>
+
+    </main>
+
+    <!-- Reassuring Micro-copy -->
+    <footer class="flex items-center justify-center gap-1.5 text-on-surface-variant">
+      <span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">verified_user</span>
+      <p class="font-body text-body-sm" data-design-text-token="body-sm">Your shop data is private and secure.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.auth-tab');
+      var shopField = document.getElementById('shop-name-field');
+      var submitLabel = document.getElementById('auth-submit-label');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var mode = tab.getAttribute('data-mode');
+          tabs.forEach(function (t) {
+            var selected = t === tab;
+            t.setAttribute('aria-selected', selected ? 'true' : 'false');
+            t.setAttribute('tabindex', selected ? '0' : '-1');
+            t.classList.toggle('bg-surface', selected);
+            t.classList.toggle('text-primary', selected);
+            t.classList.toggle('shadow-sm', selected);
+            t.classList.toggle('text-on-surface-variant', !selected);
+          });
+          if (mode === 'login') {
+            shopField.setAttribute('hidden', '');
+            submitLabel.textContent = 'Login to Shop';
+          } else {
+            shopField.removeAttribute('hidden');
+            submitLabel.textContent = 'Create Shop Account';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loan Details &amp; Repayments — Loan Reminder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface-canvas': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#05297A',
+        'emerald': '#16A34A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003914',
+        'amber': '#D97706',
+        'amber-container': '#FFEDE3',
+        'on-amber-container': '#4D2600',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#690005',
+        'repayment-blue': '#2563EB',
+        'on-repayment-blue': '#FFFFFF',
+        'repayment-container': '#EEF0FF',
+        'on-repayment-container': '#002A78',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface-canvas flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-sm flex items-center gap-gutter-md">
+      <!-- COMPONENT: button-icon -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to Loans" class="min-w-[48px] min-h-[48px] rounded-full bg-surface border border-outline-variant text-on-surface inline-flex items-center justify-center shrink-0 hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </button>
+      <div class="min-w-0 flex-1">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Suresh Traders</h1>
+        <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">₹10,000 principal + 10% interest</p>
+      </div>
+      <!-- COMPONENT: badge-error -->
+      <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-danger-container text-on-danger-container font-body text-label-sm shrink-0">
+        <span data-design-text-token="label-sm">Overdue</span>
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-md flex flex-col gap-gutter-lg">
+
+      <!-- Top Summary Card -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Total Payable</span>
+            <span class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹11,000</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Paid So Far</span>
+            <span class="font-headline text-title-md text-success tabular-nums" data-design-text-token="title-md">₹4,000</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Balance Left</span>
+            <span class="font-headline text-title-md text-danger tabular-nums" data-design-text-token="title-md">₹7,000</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden" role="progressbar" aria-valuenow="36" aria-valuemin="0" aria-valuemax="100" aria-label="36% repaid">
+            <div class="h-full w-[36%] rounded-full bg-emerald"></div>
+          </div>
+          <p class="font-body text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">36% repaid • Due 14 Dec 2026</p>
+        </div>
+      </article>
+
+      <!-- Record Repayment Card -->
+      <section class="bg-surface border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md" aria-labelledby="record-repayment-title">
+        <h2 id="record-repayment-title" class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Record Repayment</h2>
+
+        <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+          <!-- Large Numeric ₹ Input Field -->
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+            <span class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Amount Paid (₹)</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="font-headline text-headline-md text-on-surface absolute left-4 pointer-events-none">₹</span>
+              <input type="number" inputmode="numeric" placeholder="2,000" class="w-full min-h-[56px] pl-10 pr-4 py-3 rounded-md bg-surface-canvas border border-outline-variant font-headline text-headline-md text-on-surface placeholder:text-outline tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+          </label>
+
+          <!-- Date Picker Defaulted to Today -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+            <span class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Payment Date</span>
+            <input type="date" value="2026-12-16" class="w-full min-h-[48px] px-4 py-3 rounded-md bg-surface border border-outline-variant font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <!-- Optional Note Field -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+            <span class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Note (Optional)</span>
+            <input type="text" placeholder="e.g., Paid via PhonePe or Cash" class="w-full min-h-[48px] px-4 py-3 rounded-md bg-surface border border-outline-variant font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <!-- Full-width Emerald Green Save Payment Button -->
+          <!-- COMPONENT: button-success -->
+          <button data-component-id="button-success" data-component-type="button" data-component-variant="primary" type="submit" class="w-full min-h-[52px] px-5 py-3 rounded-full bg-success text-on-success font-headline text-label-lg inline-flex items-center justify-center gap-2 shadow-sm hover:opacity-95 active:scale-[0.99] transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-lg">Save Payment</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Past Repayments Timeline List -->
+      <section class="flex flex-col gap-gutter-md" aria-labelledby="history-heading">
+        <h2 id="history-heading" class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Past Repayments (3)</h2>
+
+        <div class="bg-surface border border-outline-variant rounded-lg divide-y divide-outline-variant shadow-sm">
+          <!-- Repayment 1 -->
+          <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">south_west</span>
+              </div>
+              <div class="min-w-0">
+                <p class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹1,500</p>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">10 Dec 2026 • Paid via UPI</p>
+              </div>
+            </div>
+            <button type="button" aria-label="Delete ₹1,500 payment on 10 Dec 2026" class="min-w-[48px] min-h-[48px] rounded-full text-outline hover:text-danger hover:bg-danger-container inline-flex items-center justify-center shrink-0 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+            </button>
+          </div>
+
+          <!-- Repayment 2 -->
+          <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">south_west</span>
+              </div>
+              <div class="min-w-0">
+                <p class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹1,500</p>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">02 Dec 2026 • Cash at shop</p>
+              </div>
+            </div>
+            <button type="button" aria-label="Delete ₹1,500 payment on 02 Dec 2026" class="min-w-[48px] min-h-[48px] rounded-full text-outline hover:text-danger hover:bg-danger-container inline-flex items-center justify-center shrink-0 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+            </button>
+          </div>
+
+          <!-- Repayment 3 -->
+          <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">south_west</span>
+              </div>
+              <div class="min-w-0">
+                <p class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹1,000</p>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">22 Nov 2026 • First installment</p>
+              </div>
+            </div>
+            <button type="button" aria-label="Delete ₹1,000 payment on 22 Nov 2026" class="min-w-[48px] min-h-[48px] rounded-full text-outline hover:text-danger hover:bg-danger-container inline-flex items-center justify-center shrink-0 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Primary Navigation" class="sticky bottom-0 z-30 bg-surface border-t border-outline-variant px-2 py-1.5 grid grid-cols-4 gap-1">
+      <a href="#home" class="min-h-[52px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">home</span>
+        <span class="font-body text-label-md" data-design-text-token="label-md">Home</span>
+      </a>
+      <a href="#loans" aria-current="page" class="min-h-[52px] flex flex-col items-center justify-center gap-0.5 rounded-md text-primary">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">account_balance_wallet</span>
+        <span class="font-headline text-label-md" data-design-text-token="label-md">Loans</span>
+      </a>
+      <a href="#sales" class="min-h-[52px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">storefront</span>
+        <span class="font-body text-label-md" data-design-text-token="label-md">Sales</span>
+      </a>
+      <a href="#profile" class="min-h-[52px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">person</span>
+        <span class="font-body text-label-md" data-design-text-token="label-md">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

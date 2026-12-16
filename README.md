@@ -301,3 +301,9 @@ API_BASE_URL=http://localhost:8001 pytest   # or test a real running server
 
 ### Desktop Web Screens
 ![Loan Reminder Desktop UI](docs/stitch-desktop-ui.png)
+
+## ?? Stitch UI & Design System Export
+
+The exported Google Stitch mobile (390px) and desktop (1440px) screen templates and design specification are saved in [docs/stitch-ui](docs/stitch-ui):
+- **Design System:** [loan_reminder_design_system.md](docs/stitch-ui/loan_reminder_design_system.md)
+- **Screens:** Home Dashboard, Loans, Loan Details & Repayments, Daily Sales, and Login & Register (Mobile & Desktop)

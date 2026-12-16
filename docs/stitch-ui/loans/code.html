@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loans — Loan Reminder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface-canvas': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#05297A',
+        'emerald': '#16A34A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003914',
+        'amber': '#D97706',
+        'amber-container': '#FFEDE3',
+        'on-amber-container': '#4D2600',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#690005',
+        'repayment-blue': '#2563EB',
+        'on-repayment-blue': '#FFFFFF',
+        'repayment-container': '#EEF0FF',
+        'on-repayment-container': '#002A78',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface-canvas flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-sm flex items-center justify-between gap-gutter-md">
+      <div>
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Loans</h1>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">3 active lenders • ₹42,500 remaining</p>
+      </div>
+      <button type="button" aria-label="Add new loan" class="min-h-[48px] px-4 py-2 rounded-full bg-primary text-on-primary font-headline text-label-lg inline-flex items-center gap-1.5 shadow-sm">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg">Add Loan</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-sm flex flex-col gap-gutter-lg">
+
+      <!-- Segmented Filter Toggle -->
+      <!-- COMPONENT: tabs-horizontal -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+        <div role="tablist" aria-label="Filter loans by status" class="grid grid-cols-3 gap-1 p-1 rounded-md bg-surface-subtle border border-outline-variant">
+          <button role="tab" id="tab-all" aria-selected="false" aria-controls="panel-loans" tabindex="-1" data-filter="all" class="loan-tab min-h-[44px] px-3 py-2 rounded-sm font-headline text-label-lg text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface">
+            <span data-design-text-token="label-lg">All</span>
+          </button>
+          <button role="tab" id="tab-active" aria-selected="true" aria-controls="panel-loans" tabindex="0" data-filter="active" class="loan-tab min-h-[44px] px-3 py-2 rounded-sm bg-surface text-primary shadow-sm font-headline text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Active</span>
+          </button>
+          <button role="tab" id="tab-paid" aria-selected="false" aria-controls="panel-loans" tabindex="-1" data-filter="paid" class="loan-tab min-h-[44px] px-3 py-2 rounded-sm font-headline text-label-lg text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface">
+            <span data-design-text-token="label-lg">Paid</span>
+          </button>
+        </div>
+
+        <!-- Vertical List of Loan Cards -->
+        <div role="tabpanel" id="panel-loans" aria-labelledby="tab-active" tabindex="0" class="pt-gutter-lg flex flex-col gap-gutter-md">
+          <!-- Loan Card 1: Overdue -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-status="active" class="loan-card bg-surface border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-2">
+              <div class="flex flex-col gap-0.5">
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Suresh Traders</h2>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">₹10,000 + 10% interest</p>
+              </div>
+              <!-- COMPONENT: badge-error -->
+              <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-danger-container text-on-danger-container font-body text-label-sm shrink-0">
+                <span data-design-text-token="label-sm">Overdue</span>
+              </span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Remaining Balance</span>
+                <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">₹7,000</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden" role="progressbar" aria-valuenow="36" aria-valuemin="0" aria-valuemax="100" aria-label="₹4,000 paid of ₹11,000">
+                <div class="h-full w-[36%] rounded-full bg-danger"></div>
+              </div>
+              <div class="flex items-center justify-between text-label-md text-on-surface-variant tabular-nums">
+                <span data-design-text-token="label-md">Paid: ₹4,000 of ₹11,000</span>
+                <span data-design-text-token="label-md">Due 14 Dec</span>
+              </div>
+            </div>
+
+            <footer>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[48px] px-4 py-2.5 rounded-full bg-primary text-on-primary font-headline text-label-lg inline-flex items-center justify-center gap-2 hover:opacity-95 active:scale-[0.99] transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Record Payment</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Loan Card 2: Due Soon -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-status="active" class="loan-card bg-surface border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-2">
+              <div class="flex flex-col gap-0.5">
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Mahalaxmi Finance</h2>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">₹25,000 + 12% interest</p>
+              </div>
+              <!-- COMPONENT: badge-warning -->
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-amber-container text-on-amber-container font-body text-label-sm shrink-0">
+                <span data-design-text-token="label-sm">Due Soon</span>
+              </span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Remaining Balance</span>
+                <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">₹16,400</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden" role="progressbar" aria-valuenow="41" aria-valuemin="0" aria-valuemax="100" aria-label="₹11,600 paid of ₹28,000">
+                <div class="h-full w-[41%] rounded-full bg-amber"></div>
+              </div>
+              <div class="flex items-center justify-between text-label-md text-on-surface-variant tabular-nums">
+                <span data-design-text-token="label-md">Paid: ₹11,600 of ₹28,000</span>
+                <span data-design-text-token="label-md">Due 19 Dec</span>
+              </div>
+            </div>
+
+            <footer>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[48px] px-4 py-2.5 rounded-full bg-primary text-on-primary font-headline text-label-lg inline-flex items-center justify-center gap-2 hover:opacity-95 active:scale-[0.99] transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Record Payment</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Loan Card 3: On Track -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-status="active" class="loan-card bg-surface border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-2">
+              <div class="flex flex-col gap-0.5">
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Bharat Wholesale</h2>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">₹30,000 + 8% interest</p>
+              </div>
+              <!-- COMPONENT: badge-success -->
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-body text-label-sm shrink-0">
+                <span data-design-text-token="label-sm">On Track</span>
+              </span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Remaining Balance</span>
+                <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">₹19,100</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden" role="progressbar" aria-valuenow="41" aria-valuemin="0" aria-valuemax="100" aria-label="₹13,300 paid of ₹32,400">
+                <div class="h-full w-[41%] rounded-full bg-emerald"></div>
+              </div>
+              <div class="flex items-center justify-between text-label-md text-on-surface-variant tabular-nums">
+                <span data-design-text-token="label-md">Paid: ₹13,300 of ₹32,400</span>
+                <span data-design-text-token="label-md">Due 28 Dec</span>
+              </div>
+            </div>
+
+            <footer>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[48px] px-4 py-2.5 rounded-full bg-primary text-on-primary font-headline text-label-lg inline-flex items-center justify-center gap-2 hover:opacity-95 active:scale-[0.99] transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Record Payment</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Loan Card 4: Paid (Hidden when Active filter selected) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-status="paid" hidden class="loan-card bg-surface border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-2">
+              <div class="flex flex-col gap-0.5">
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Anand Dairy Supply</h2>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">₹15,000 + 0% interest</p>
+              </div>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-body text-label-sm shrink-0">
+                <span data-design-text-token="label-sm">Paid</span>
+              </span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Remaining Balance</span>
+                <span class="font-headline text-headline-lg text-success tabular-nums" data-design-text-token="headline-lg">₹0</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="₹15,000 paid of ₹15,000">
+                <div class="h-full w-full rounded-full bg-emerald"></div>
+              </div>
+              <div class="flex items-center justify-between text-label-md text-on-surface-variant tabular-nums">
+                <span data-design-text-token="label-md">Paid: ₹15,000 of ₹15,000</span>
+                <span data-design-text-token="label-md">Closed 05 Dec</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Primary Navigation" class="sticky bottom-0 z-30 bg-surface border-t border-outline-variant px-2 py-1.5 grid grid-cols-4 gap-1">
+      <a href="#home" class="min-h-[52px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">home</span>
+        <span class="font-body text-label-md" data-design-text-token="label-md">Home</span>
+      </a>
+      <a href="#loans" aria-current="page" class="min-h-[52px] flex flex-col items-center justify-center gap-0.5 rounded-md text-primary">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">account_balance_wallet</span>
+        <span class="font-headline text-label-md" data-design-text-token="label-md">Loans</span>
+      </a>
+      <a href="#sales" class="min-h-[52px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">storefront</span>
+        <span class="font-body text-label-md" data-design-text-token="label-md">Sales</span>
+      </a>
+      <a href="#profile" class="min-h-[52px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">person</span>
+        <span class="font-body text-label-md" data-design-text-token="label-md">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.loan-tab');
+      var cards = document.querySelectorAll('.loan-card');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var filter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            var selected = t === tab;
+            t.setAttribute('aria-selected', selected ? 'true' : 'false');
+            t.setAttribute('tabindex', selected ? '0' : '-1');
+            t.classList.toggle('bg-surface', selected);
+            t.classList.toggle('text-primary', selected);
+            t.classList.toggle('shadow-sm', selected);
+            t.classList.toggle('text-on-surface-variant', !selected);
+          });
+          cards.forEach(function (card) {
+            var status = card.getAttribute('data-status');
+            if (filter === 'all' || status === filter) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
