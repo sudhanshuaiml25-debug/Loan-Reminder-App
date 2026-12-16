@@ -71,7 +71,8 @@ flowchart LR
 
 | Layer | Technology |
 |---|---|
-| **Mobile / web UI** | Expo, React Native, TypeScript, expo-router, TanStack Query |
+| **Web UI** | React 18, Vite, lucide-react, responsive CSS with light and dark themes |
+| **Mobile UI** | Expo, React Native, TypeScript, expo-router, TanStack Query |
 | **Backend** | Python, FastAPI, Pydantic v2, Uvicorn |
 | **Database** | MongoDB via Motor (async driver) |
 | **Auth** | JWT (PyJWT) with bcrypt password hashing |
@@ -90,6 +91,7 @@ Loan-Reminder-App/
 │   └── tests/
 │       ├── conftest.py      # in-memory DB by default, or a live URL
 │       └── test_api.py      # 30 API tests
+├── web/                     # React + Vite web app (responsive redesign)
 ├── FRONTEND/
 │   └── APP/                 # expo-router screens
 │       ├── login / register
@@ -139,7 +141,15 @@ Open **http://localhost:8001/docs** for the interactive Swagger UI. A health che
 | `JWT_EXPIRE_DAYS` | ➖ | Token lifetime in days (default `30`) |
 | `CORS_ORIGINS` | ➖ | Comma-separated allowed origins (default `*`, set explicit origins in production) |
 
-### 3. Run the app
+### 3a. Run the web app (React)
+
+```bash
+cd web && npm install
+cp .env.example .env    # VITE_API_URL=http://localhost:8001
+npm run dev             # http://localhost:5173
+```
+
+### 3b. Run the mobile app (Expo)
 
 The screens in `FRONTEND/APP` are built for an Expo Router project. In that project, point the app at your API and start it:
 
